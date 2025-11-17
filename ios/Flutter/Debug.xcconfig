@@ -1,0 +1,11 @@
+#include "Generated.xcconfig"
+
+// Disable code signing for simulator builds to avoid codesign failures when running on the iOS simulator.
+// These settings only apply to the iOS simulator SDK and won't affect device signing.
+CODE_SIGNING_ALLOWED[sdk=iphonesimulator*] = NO
+CODE_SIGNING_REQUIRED[sdk=iphonesimulator*] = NO
+CODE_SIGN_IDENTITY[sdk=iphonesimulator*] =
+DEVELOPMENT_TEAM[sdk=iphonesimulator*] =
+
+// Avoid CocoaPods parallel codesigning which can cause codesign failures for simulator frameworks.
+COCOAPODS_PARALLEL_CODE_SIGN = false
